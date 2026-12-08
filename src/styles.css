@@ -190,6 +190,22 @@ body { font-family: "Inter", system-ui, sans-serif; }
 @utility animate-fade-up { animation: fade-up 0.7s ease-out both; }
 @utility animate-nudge { animation: nudge 1.2s ease-in-out infinite; }
 
+/* Keep the centered desktop funnel visible within the actual preview window. */
+@media (min-width: 768px) {
+  .hero-content { padding-top: 16px; padding-bottom: 20px; }
+  .hero-content > span { margin-bottom: 8px; }
+  .hero-content h1 { max-width: 800px; font-size: 40px; line-height: 1.08; letter-spacing: 0; }
+  .hero-content > p:first-of-type { margin-top: 10px; }
+  .hero-content > ul { margin-top: 10px; }
+  .hero-content .hero-video {
+    margin-top: 16px;
+    max-width: min(560px, calc((100svh - 440px) * 16 / 9));
+  }
+  .hero-content .hero-booking { margin-top: 16px; }
+  .hero-booking + div { margin-top: 8px; }
+  .hero-content > p:last-child { margin-top: 4px; }
+}
+
 /* Dark theme: near-black base, gold CTAs, gold-pale highlights */
 :root {
   --background: oklch(0.145 0.008 80);

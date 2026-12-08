@@ -6,6 +6,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "Funnel Based Performance Marketing System" },
       { name: "description", content: "Scale your D2C brand with proven results & systems. 100% proven results | Money back guarantee." },
+      { property: "og:title", content: "Funnel Based Performance Marketing System" },
+      { property: "og:description", content: "Scale your D2C brand with proven performance marketing funnels and a money back guarantee." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -215,7 +219,7 @@ function Index() {
       <section className="relative overflow-hidden bg-linear-to-b from-ink via-background to-background">
         <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gold/12 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-5 text-center sm:pb-16 sm:pt-10">
+        <div className="hero-content relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-5 text-center sm:pb-16 sm:pt-10">
           <span className="mb-3 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-gold-pale sm:text-xs">★ 4.9 rated · Trusted by 120+ D2C brands</span>
           <h1 className="animate-fade-up font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             Funnel Based <span className="bg-linear-to-r from-gold-pale via-gold to-gold-deep bg-clip-text text-transparent">Performance Marketing</span> System
@@ -226,8 +230,8 @@ function Index() {
           <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground sm:mt-5 sm:text-sm">
             {heroPoints.map((h) => <li key={h}><span className="text-gold">✓</span> {h}</li>)}
           </ul>
-          <div className="mt-5 w-full max-w-xl lg:max-w-2xl sm:mt-7"><HeroVideo /></div>
-          <div ref={ctaRef} className="mt-6 w-full sm:mt-7"><Cta /></div>
+          <div className="hero-video mt-5 w-full max-w-xl lg:max-w-2xl sm:mt-7"><HeroVideo /></div>
+          <div ref={ctaRef} className="hero-booking mt-6 w-full sm:mt-7"><Cta /></div>
           <Rating />
           <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">120+ D2C brands scaled · Only 5 slots left this month</p>
         </div>

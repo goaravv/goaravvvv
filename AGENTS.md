@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Landing page sticky bottom bar shows only after the hero CTA scrolls above the viewport (scroll listener, not IntersectionObserver, which misses jumps). Why: hero must stay unobstructed on mobile.
+- Desktop hero video width is capped using the viewport height while keeping its 16:9 ratio; desktop-only spacing keeps booking and rating above the fold without changing the mobile layout.
