@@ -163,6 +163,10 @@
   --gold-pale: oklch(0.9 0.06 95); /* gold text on dark */
   --ink: oklch(0.15 0.015 80); /* text on gold, dark panels */
   --soft: oklch(0.185 0.012 80); /* raised panel */
+  --case-surface: oklch(0.94 0.045 91);
+  --case-foreground: oklch(0.22 0.025 80);
+  --case-muted: oklch(0.43 0.03 80);
+  --case-accent: oklch(0.49 0.09 78);
 }
 
 @theme inline {
@@ -176,6 +180,22 @@
 }
 
 body { font-family: "Inter", system-ui, sans-serif; }
+
+.section-space { margin-top: 48px; }
+.case-study-band {
+  background: var(--case-surface);
+  color: var(--case-foreground);
+  --foreground: var(--case-foreground);
+  --muted-foreground: var(--case-muted);
+  --gold: var(--case-accent);
+  --gold-pale: var(--case-accent);
+}
+.case-study-band [class*="from-ink"] { --foreground: oklch(0.98 0.005 90); }
+.case-study-band a { --gold: oklch(0.78 0.15 82); }
+.case-study-band [class*="text-6xl"] { font-size: 48px; }
+@media (min-width: 768px) {
+  .section-space { margin-top: 72px; }
+}
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-marquee { animation: marquee 30s linear infinite; }
@@ -205,10 +225,16 @@ body { font-family: "Inter", system-ui, sans-serif; }
   .hero-booking + div { margin-top: 8px; }
   .hero-content > p:last-child { margin-top: 4px; }
   .webinar-hero.hero-content .hero-video {
-    max-width: min(560px, calc((100svh - 520px) * 16 / 9));
+    max-width: min(640px, calc((100svh - 485px) * 16 / 9));
   }
   .webinar-hero > p:first-of-type { max-width: 650px; font-size: 16px; }
   .webinar-hero .webinar-schedule { margin-top: 12px; }
+  .webinar-hero.hero-content { max-width: 1080px; }
+  .webinar-hero h1 { max-width: 960px; }
+  .webinar-hero.hero-content > span { margin-bottom: 10px; }
+  .webinar-hero.hero-content > ul { margin-top: 8px; }
+  .webinar-hero .webinar-schedule { padding-top: 10px; padding-bottom: 10px; }
+  .webinar-hero.hero-content .hero-booking { margin-top: 12px; }
 }
 
 @media (max-width: 767px) {

@@ -49,7 +49,7 @@ const faqs = [
 function Cta({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
   const isWebinar = useContext(WebinarContext);
   return (
-    <Button asChild className={`group relative inline-flex h-auto w-full items-center justify-center gap-2 overflow-hidden whitespace-normal rounded-2xl bg-linear-to-r from-gold-soft via-gold to-gold-deep px-8 py-4 text-center text-lg font-bold text-ink shadow-[0_18px_45px_-15px_color-mix(in_oklab,var(--gold)_60%,transparent)] animate-cta transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto sm:min-w-96 ${className}`}><a href={isWebinar ? "#enroll" : BOOK_URL}>
+    <Button asChild className={`group relative inline-flex h-auto w-full items-center justify-center gap-2 overflow-hidden whitespace-normal rounded-2xl bg-linear-to-r from-gold-soft via-gold to-gold-deep px-8 py-4 text-center text-lg font-bold text-ink shadow-[0_18px_45px_-15px_color-mix(in_oklab,var(--gold)_60%,transparent)] animate-cta transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto sm:min-w-80 ${className}`}><a href={isWebinar ? "#enroll" : BOOK_URL}>
       <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-foreground/40 blur-sm animate-shine" />
       <span className="relative">{children ?? (isWebinar ? `Enroll Now — ₹${webinar.price}` : "Book Call with me (₹999)")}</span>
       <span className="relative animate-nudge">→</span>
@@ -63,7 +63,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 function H2({ eyebrow, children, sub }: { eyebrow?: string; children: React.ReactNode; sub?: string }) {
   return (
-    <div className="mx-auto mb-10 max-w-2xl text-center">
+    <div className="mx-auto mb-7 max-w-2xl text-center sm:mb-10">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">{children}</h2>
       {sub && <p className="mt-3 text-muted-foreground sm:text-lg">{sub}</p>}
@@ -126,8 +126,8 @@ function CaseSlider() {
             </div>
           </div>
         ))}
-        <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-foreground shadow">‹</button>
-        <button aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-foreground shadow">›</button>
+        <Button size="icon" aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full bg-ink text-xl font-bold text-gold-soft shadow hover:bg-ink/90">‹</Button>
+        <Button size="icon" aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full bg-ink text-xl font-bold text-gold-soft shadow hover:bg-ink/90">›</Button>
       </div>
       <div className="text-center md:text-left">
         <div key={i} className="hidden animate-fade-up md:block">
@@ -153,9 +153,9 @@ function StickyBar({ show }: { show: boolean }) {
   const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
   if (isWebinar) return (
     <aside aria-label="Webinar registration" className={`fixed inset-x-0 bottom-0 z-50 border-t border-gold/30 bg-ink/95 px-4 py-3 backdrop-blur-md transition-transform duration-300 ${show ? "translate-y-0" : "translate-y-full"}`} inert={!show}>
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
-        <div><p className="text-sm font-bold text-gold-pale">{webinar.date} · {webinar.time} {webinar.timezone}</p><p className="mt-1 text-xs text-muted-foreground">Live on {webinar.platform} · {webinar.durationMinutes} minutes</p></div>
-        <Cta className="!w-auto !min-w-0 !px-5 !py-3 !text-sm" />
+      <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+        <div className="min-w-0"><p className="hidden text-sm font-bold sm:block">D2C Performance Marketing Webinar</p><p className="text-xs font-semibold text-gold-pale sm:mt-1 sm:text-sm">{webinar.date}<span className="hidden sm:inline"> · </span><span className="block sm:inline">{webinar.time} {webinar.timezone}</span></p><p className="hidden text-xs text-muted-foreground lg:block">Live on {webinar.platform} · {webinar.durationMinutes} minutes</p></div>
+        <Button asChild className="h-11 shrink-0 rounded-lg bg-gold px-4 font-bold text-ink shadow-none hover:bg-gold-soft sm:h-12 sm:px-7"><a href="#enroll"><span>Enroll · ₹{webinar.price}</span><ArrowRight className="size-4 shrink-0" /></a></Button>
       </div>
     </aside>
   );
@@ -216,7 +216,7 @@ const webinarFaqs = [
 ];
 
 function WebinarSchedule() {
-  return <div aria-label="Webinar schedule" className="webinar-schedule mt-4 w-full max-w-xl border-y border-gold/30 bg-gold/5 px-4 py-3">
+  return <div aria-label="Webinar schedule" className="webinar-schedule mt-4 w-full max-w-xl rounded-lg bg-gold/10 px-4 py-3">
     <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-sm font-bold sm:text-base">
       <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold" />{webinar.date}</span>
       <span className="flex items-center gap-2"><Clock3 className="size-4 text-gold" />{webinar.time} {webinar.timezone}</span>
@@ -238,15 +238,13 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
     return () => window.removeEventListener("scroll", check);
   }, []);
   return (
-    <WebinarContext.Provider value={isWebinar}><div className="min-h-screen bg-background pb-36 text-foreground">
+    <WebinarContext.Provider value={isWebinar}><div className={`landing-page ${isWebinar ? "webinar-page" : "service-page"} min-h-screen bg-background pb-28 text-foreground`}>
       <div className="border-b border-gold/20 bg-ink px-4 py-2.5 text-center text-xs font-semibold text-foreground sm:text-sm">
         <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-gold align-middle" />
         {isWebinar ? "LIVE WEBINAR · D2C FUNNEL PERFORMANCE MARKETING" : "Scale Your D2C Brand with Proven Results & Systems"}
       </div>
 
       <section className="relative overflow-hidden bg-linear-to-b from-ink via-background to-background">
-        <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-gold/12 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className={`${isWebinar ? "webinar-hero" : ""} hero-content relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-5 text-center sm:pb-16 sm:pt-10`}>
           <span className="mb-3 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-gold-pale sm:text-xs">★ 4.9 rated · Trusted by 120+ D2C brands</span>
           <h1 className="animate-fade-up font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
@@ -275,7 +273,7 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         ))}
       </section>
 
-      <section className="mt-16 overflow-hidden py-2" aria-label="Event pictures">
+      <section className="section-space overflow-hidden py-2" aria-label="Event pictures">
         <p className="mb-5 text-center text-xs font-bold uppercase tracking-widest text-muted-foreground">Moments from my events & workshops</p>
         <div className="flex w-max animate-marquee gap-4">
           {[...events, ...events].map((src, k) => (
@@ -284,18 +282,18 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         </div>
       </section>
 
-      <section aria-label="Case studies" className="mt-16 border-y border-gold/30 bg-soft py-16 sm:mt-24 sm:py-20">
+      <section aria-label="Case studies" className="case-study-band section-space py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <H2 eyebrow="The system in action" sub={isWebinar ? "Explore the brand growth stories behind the frameworks taught in this webinar." : "The brands. The growth. The funnel behind the results."}>My <span className="text-gold">Case Studies</span></H2>
           <CaseSlider />
-          <div className="mt-10 grid grid-cols-3 divide-x divide-gold/25 border-y border-gold/25 py-5 text-center">
+          <div className="mt-8 grid grid-cols-3 gap-3 py-3 text-center sm:mt-10">
             {stats.slice(0, 3).map(s => <div key={s.l} className="px-2"><p className="font-display text-2xl font-extrabold text-gold sm:text-4xl">{s.n}</p><p className="mt-1 text-[11px] text-muted-foreground sm:text-sm">{s.l}</p></div>)}
           </div>
           <div className="mt-10 text-center"><Cta /></div>
         </div>
       </section>
 
-      <section className="mt-20 bg-ink py-16 text-foreground sm:mt-28 sm:py-20">
+      <section className="section-space bg-ink py-10 text-foreground sm:py-16">
         <div className="mx-auto max-w-2xl px-4 text-center">
           <span className="mb-3 inline-block rounded-full bg-gold px-4 py-1 text-xs font-bold uppercase tracking-widest text-ink">Industries</span>
           <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Niches We Have Scaled</h2>
@@ -313,13 +311,13 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-20 sm:pt-28">
+      <section className="section-space mx-auto max-w-6xl px-4">
         <H2 eyebrow="Is this you?" sub={isWebinar ? "A practical session for brand owners ready to connect the dots." : "Screenshots from real strategy calls with brand owners like you. Here's why they hire me."}>{isWebinar ? "Who Is This Webinar For?" : "Why This Is For You?"}</H2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {(isWebinar ? webinarReasons : reasons).map((r, k) => (
-            <div key={k} className="group overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-gold/40 hover:shadow-xl">
+            <div key={k} className="group overflow-hidden rounded-lg border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-gold/40 hover:shadow-xl">
               <div className="overflow-hidden"><img src={img(`meet${k}`, 800, 450)} alt={`Meeting screenshot ${k + 1}`} className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" /></div>
-              <div className="p-6 text-center sm:text-left">
+              <div className="p-5 text-left">
                 <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gold font-bold text-ink">{String(k + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-xl font-bold">{r.t}</h3>
                 <p className="mt-1.5 text-muted-foreground">{r.d}</p>
@@ -327,32 +325,31 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
             </div>
           ))}
         </div>
-        <div className="mt-12 text-center"><Cta /></div>
+        <div className="mt-7 text-center sm:mt-10"><Cta /></div>
       </section>
 
-      {isWebinar ? <section id="enroll" className="mt-20 scroll-mt-6 border-y border-gold/25 bg-soft py-16 sm:py-20">
+      {isWebinar ? <section id="enroll" className="section-space scroll-mt-6 bg-soft py-10 sm:py-16">
         <div className="mx-auto max-w-5xl px-4">
           <H2 eyebrow="Inside the webinar" sub="One focused session. A clearer plan for your brand.">Your D2C Growth <span className="text-gold">Playbook</span></H2>
-          <ul className="grid gap-x-10 gap-y-5 sm:grid-cols-2">{webinarLessons.map((lesson, i) => <li key={lesson} className="flex gap-3 border-b border-border pb-4"><span className="font-mono text-gold">{String(i+1).padStart(2,"0")}</span><span className="font-medium">{lesson}</span></li>)}</ul>
-          <div className="mt-12 text-center"><p className="text-sm text-muted-foreground">Live training + interactive Q&A</p><p className="mt-2 font-display text-5xl font-extrabold text-gold">₹{webinar.price}</p>
-            <div className="mt-6">{webinar.registrationUrl ? <Button asChild size="lg"><a href={webinar.registrationUrl}>Enroll Now <ArrowRight /></a></Button> : <Button size="lg" disabled>Registration opens soon</Button>}</div>
-          </div>
+          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px]"><ul className="grid gap-x-8 gap-y-4 lg:grid-cols-2">{webinarLessons.map((lesson, i) => <li key={lesson} className="flex gap-3 border-b border-border pb-4"><span className="font-mono text-gold">{String(i+1).padStart(2,"0")}</span><span className="font-medium">{lesson}</span></li>)}</ul>
+          <div className="rounded-lg bg-ink p-6 text-center md:sticky md:top-6"><p className="text-sm text-muted-foreground">Live training + interactive Q&A</p><p className="mt-2 font-display text-5xl font-extrabold text-gold">₹{webinar.price}</p>
+            <p className="mt-3 text-sm text-gold-pale">Your practical D2C growth playbook</p><div className="mt-5">{webinar.registrationUrl ? <Button asChild size="lg"><a href={webinar.registrationUrl}>Enroll Now <ArrowRight /></a></Button> : <Button size="lg" disabled>Registration opens soon</Button>}</div>
+          </div></div>
         </div>
-      </section> : (      <section id="offer" className="scroll-mt-4 bg-soft py-20 sm:mt-28 sm:py-28 mt-20">
+      </section> : (      <section id="offer" className="section-space scroll-mt-4 bg-soft py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <H2 eyebrow="The offer">Performance Marketing Funnel</H2>
-          <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-gold/20 bg-card shadow-2xl lg:grid-cols-[1fr_1.2fr]">
-            <div className="relative flex flex-col items-center justify-center overflow-hidden bg-linear-to-br from-ink via-ink to-gold-deep/40 p-8 text-center text-foreground sm:p-12">
-              <div className="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-gold/30 blur-3xl" />
+          <div className="mx-auto grid max-w-5xl items-start gap-7 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.2fr)] md:gap-10">
+            <div className="relative flex min-w-0 flex-col items-center justify-center py-2 text-center text-foreground md:sticky md:top-6 md:py-8">
               <span className="relative rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase text-ink">Done-For-You</span>
               <p className="relative mt-5 text-sm text-muted-foreground line-through">₹99,999</p>
               <p className="relative font-display text-6xl font-extrabold text-gold-pale">₹49,999</p>
               <p className="relative mt-2 text-sm opacity-80">One-time setup & management fee</p>
-              <div className="relative mt-6 rounded-2xl border border-gold/25 bg-foreground/5 p-4 text-sm"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-gold align-middle" /><b>100% Money Back Guarantee</b><br /><span className="opacity-80">No sales? Full refund.*</span></div>
+              <div className="relative mt-5 rounded-lg bg-gold/10 p-4 text-sm"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-gold align-middle" /><b>100% Money Back Guarantee</b><br /><span className="opacity-80">No sales? Full refund.*</span></div>
             </div>
-            <div className="p-6 sm:p-10">
+            <div className="min-w-0">
               <p className="mb-4 font-bold">Everything you get:</p>
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-1">
                 {offer.map((o) => (
                   <li key={o} className="flex gap-3"><span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-bold text-ink">✓</span><span className="font-medium">{o}</span></li>
                 ))}
@@ -367,7 +364,7 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
       </section>
 )}
 
-      <section className="mx-auto max-w-6xl px-4 pt-20 sm:pt-28">
+      <section className="section-space mx-auto max-w-6xl px-4">
         <H2 eyebrow="Love from clients" sub={isWebinar ? "Feedback from the brand owners behind our growth stories." : "Unedited WhatsApp messages from brand owners."}>Testimonials</H2>
         <div className="columns-2 gap-4 lg:columns-4">
           {testimonials.slice(0, shown).map((t, k) => (
@@ -381,7 +378,7 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         )}
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pt-20 sm:pt-28">
+      <section className="section-space mx-auto max-w-3xl px-4">
         <H2 eyebrow="Questions">FAQs</H2>
         <div className="space-y-3">
           {(isWebinar ? webinarFaqs : faqs).map((f) => (
@@ -393,7 +390,7 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
             </details>
           ))}
         </div>
-        <div className="mt-12 text-center"><Cta /></div>
+        <div className="mt-7 text-center sm:mt-10"><Cta /></div>
       </section>
       <footer className="mx-auto mt-16 flex max-w-6xl justify-center border-t border-border px-4 pt-6 text-sm">
         {isWebinar ? <Link to="/" className="text-muted-foreground hover:text-gold">Explore the done-for-you service →</Link> : <Link to="/webinar" className="text-gold-pale hover:text-gold">Join the D2C growth webinar →</Link>}
