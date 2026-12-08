@@ -55,7 +55,7 @@ const faqs = [
 function Cta({ children = "Book Call with me (₹999)", className = "" }: { children?: React.ReactNode; className?: string }) {
   return (
     <a href={BOOK_URL} className={`group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-linear-to-r from-primary to-[oklch(0.45_0.2_350)] px-8 py-4 text-center text-lg font-bold text-primary-foreground animate-cta transition-transform hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto sm:min-w-96 ${className}`}>
-      <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-background/30 blur-sm animate-shine" />
+      <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-foreground/30 blur-sm animate-shine" />
       <span className="relative">{children}</span>
       <span className="relative animate-nudge">→</span>
     </a>
@@ -70,7 +70,7 @@ function H2({ eyebrow, children, sub }: { eyebrow?: string; children: React.Reac
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <h2 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">{children}</h2>
+      <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">{children}</h2>
       {sub && <p className="mt-3 text-muted-foreground sm:text-lg">{sub}</p>}
     </div>
   );
@@ -86,7 +86,7 @@ function HeroVideo() {
     v.play().then(() => setMuted(false)).catch(() => { v.muted = true; setMuted(true); v.play().catch(() => {}); });
   }, []);
   return (
-    <div className="relative rounded-3xl bg-linear-to-br from-primary via-blue to-ink p-1 shadow-[0_30px_80px_-20px_color-mix(in_oklab,var(--blue)_45%,transparent)]">
+    <div className="relative rounded-3xl bg-linear-to-br from-primary via-primary/40 to-lime/60 p-1 shadow-[0_30px_80px_-20px_color-mix(in_oklab,var(--brand)_40%,transparent)]">
       <div className="relative overflow-hidden rounded-[1.3rem] bg-ink">
         <video ref={ref} className="aspect-video w-full" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" poster={img("hero", 1280, 720)} autoPlay playsInline loop controls muted={muted} />
         {muted && (
@@ -123,26 +123,26 @@ function CaseSlider() {
         {cases.map((cs, k) => (
           <div key={k} className={`absolute inset-0 transition-all duration-700 ${k === i ? "translate-x-0 opacity-100" : k === (i - 1 + cases.length) % cases.length ? "-translate-x-8 opacity-0" : "translate-x-8 opacity-0"}`}>
             <img src={img(`case${k}`, 900, 675)} alt={cs.brand} className="h-full w-full object-cover" loading="lazy" />
-            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent p-5 text-center text-background lg:hidden">
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/90 to-transparent p-5 text-center text-foreground lg:hidden">
               <span className="inline-block rounded-full bg-lime px-3 py-1 text-sm font-bold text-ink">{cs.result}</span>
               <p className="mt-2 font-display text-xl font-bold">{cs.brand}</p>
               <p className="text-sm opacity-90">{cs.detail}</p>
             </div>
           </div>
         ))}
-        <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-ink shadow">‹</button>
-        <button aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-ink shadow">›</button>
+        <button aria-label="Previous" onClick={() => go(-1)} className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-foreground shadow">‹</button>
+        <button aria-label="Next" onClick={() => go(1)} className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-xl font-bold text-foreground shadow">›</button>
       </div>
       <div className="text-center lg:text-left">
         <div key={i} className="hidden animate-fade-up lg:block">
           <span className="inline-block rounded-full bg-lime px-4 py-1 font-bold text-ink">{c.result}</span>
-          <p className="mt-4 font-display text-4xl font-extrabold text-ink">{c.brand}</p>
+          <p className="mt-4 font-display text-4xl font-extrabold text-foreground">{c.brand}</p>
           <p className="mt-3 text-lg text-muted-foreground">{c.detail}</p>
         </div>
         <div className="flex items-center justify-center gap-2 lg:mt-8 lg:justify-start">
           {cases.map((_, k) => (
             <button key={k} aria-label={`Case study ${k + 1}`} onClick={() => setI(k)}
-              className={`h-2.5 rounded-full transition-all ${k === i ? "w-10 bg-primary" : "w-2.5 bg-ink/20"}`} />
+              className={`h-2.5 rounded-full transition-all ${k === i ? "w-10 bg-primary" : "w-2.5 bg-foreground/20"}`} />
           ))}
         </div>
       </div>
@@ -156,7 +156,7 @@ function StickyBar({ show }: { show: boolean }) {
   const mm = String(Math.floor(s / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
   return (
     <div className={`fixed inset-x-0 bottom-0 z-50 px-3 pb-3 transition-transform duration-500 ${show ? "translate-y-0" : "translate-y-[120%]"}`}>
-      <div className="mx-auto max-w-5xl rounded-2xl border border-background/10 bg-ink/95 p-3 text-background shadow-2xl backdrop-blur-md sm:flex sm:items-center sm:gap-4 sm:px-5">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-foreground/10 bg-ink/95 p-3 text-foreground shadow-2xl backdrop-blur-md sm:flex sm:items-center sm:gap-4 sm:px-5">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex-1">
           <img src={img("avatar", 120, 120)} alt="Your marketer" className="h-11 w-11 shrink-0 rounded-full border-2 border-lime object-cover" />
           <div className="min-w-0">
@@ -168,10 +168,19 @@ function StickyBar({ show }: { show: boolean }) {
           </div>
         </div>
         <a href={BOOK_URL} className="relative mt-3 block overflow-hidden rounded-xl bg-primary px-8 py-3 text-center font-bold text-primary-foreground animate-cta sm:mt-0">
-          <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-background/30 blur-sm animate-shine" />
+          <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-foreground/30 blur-sm animate-shine" />
           <span className="relative">Book A Call →</span>
         </a>
       </div>
+    </div>
+  );
+}
+
+function Rating() {
+  return (
+    <div className="mt-4 flex items-center justify-center gap-2" aria-label="Rated 4.9 out of 5">
+      <span className="text-lg tracking-tight text-lime sm:text-xl">★★★★★</span>
+      <span className="text-sm font-bold sm:text-base">4.9/5 Client Rating</span>
     </div>
   );
 }
@@ -181,7 +190,7 @@ const stats = [
   { n: "₹50Cr+", l: "Revenue generated" },
   { n: "120+", l: "D2C brands scaled" },
   { n: "4.2x", l: "Average ROAS" },
-  { n: "98%", l: "Client retention" },
+  { n: "4.9★", l: "Average client rating" },
 ];
 
 function Index() {
@@ -197,35 +206,36 @@ function Index() {
     return () => window.removeEventListener("scroll", check);
   }, []);
   return (
-    <div className="min-h-screen bg-background pb-36 text-ink">
-      <div className="bg-ink px-4 py-2.5 text-center text-xs font-semibold text-background sm:text-sm">
+    <div className="min-h-screen bg-background pb-36 text-foreground">
+      <div className="bg-ink px-4 py-2.5 text-center text-xs font-semibold text-foreground sm:text-sm">
         <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-lime align-middle" />
         Scale Your D2C Brand with Proven Results & Systems
       </div>
 
-      <section className="relative overflow-hidden bg-linear-to-b from-soft to-background">
+      <section className="relative overflow-hidden bg-linear-to-b from-ink via-background to-background">
         <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue/15 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 top-20 h-96 w-96 rounded-full bg-primary/15 blur-3xl" />
-        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-6 text-center sm:pb-20 sm:pt-14">
-          <span className="mb-3 rounded-full border border-blue/20 bg-background px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue shadow-sm sm:text-xs">★ Trusted by 120+ D2C brands</span>
-          <h1 className="animate-fade-up font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+        <div className="relative mx-auto flex max-w-4xl flex-col items-center px-4 pb-12 pt-5 text-center sm:pb-16 sm:pt-10">
+          <span className="mb-3 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-lime sm:text-xs">★ 4.9 rated · Trusted by 120+ D2C brands</span>
+          <h1 className="animate-fade-up font-display text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             Funnel Based <span className="bg-linear-to-r from-primary to-blue bg-clip-text text-transparent">Performance Marketing</span> System
           </h1>
           <p className="mt-3 text-sm font-semibold sm:mt-5 sm:text-xl">
-            <span className="text-primary">100% Proven Results</span> <span className="text-ink/30">|</span> <span className="rounded bg-lime px-1.5 text-ink">Money Back Guarantee</span>
+            <span className="text-primary">100% Proven Results</span> <span className="text-foreground/30">|</span> <span className="rounded bg-lime px-1.5 text-ink">Money Back Guarantee</span>
           </p>
           <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-medium text-muted-foreground sm:mt-5 sm:text-sm">
             {heroPoints.map((h) => <li key={h}><span className="text-blue">✓</span> {h}</li>)}
           </ul>
-          <div className="mt-5 w-full max-w-2xl sm:mt-8"><HeroVideo /></div>
-          <div ref={ctaRef} className="mt-6 w-full sm:mt-8"><Cta /></div>
-          <p className="mt-3 text-xs text-muted-foreground sm:text-sm">🔒 Only 5 slots left this month · 1:1 strategy call</p>
+          <div className="mt-5 w-full max-w-xl lg:max-w-2xl sm:mt-7"><HeroVideo /></div>
+          <div ref={ctaRef} className="mt-6 w-full sm:mt-7"><Cta /></div>
+          <Rating />
+          <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">120+ D2C brands scaled · Only 5 slots left this month</p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 sm:grid-cols-4 sm:gap-6">
         {stats.map((s) => (
-          <div key={s.l} className="rounded-2xl border border-border bg-background p-5 text-center shadow-sm">
+          <div key={s.l} className="rounded-2xl border border-border bg-card p-5 text-center shadow-sm">
             <p className="font-display text-3xl font-extrabold text-blue sm:text-4xl">{s.n}</p>
             <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.l}</p>
           </div>
@@ -247,7 +257,7 @@ function Index() {
         <div className="mt-12 text-center"><Cta /></div>
       </section>
 
-      <section className="mt-20 bg-ink py-16 text-background sm:mt-28 sm:py-20">
+      <section className="mt-20 bg-ink py-16 text-foreground sm:mt-28 sm:py-20">
         <div className="mx-auto max-w-2xl px-4 text-center">
           <span className="mb-3 inline-block rounded-full bg-lime px-4 py-1 text-xs font-bold uppercase tracking-widest text-ink">Industries</span>
           <h2 className="font-display text-3xl font-extrabold sm:text-5xl">Niches We Have Scaled</h2>
@@ -257,7 +267,7 @@ function Index() {
             <div key={String(rev)} className="overflow-hidden">
               <div className={`flex w-max gap-3 ${rev ? "animate-marquee [animation-direction:reverse]" : "animate-marquee-fast"}`}>
                 {[...niches, ...niches].map((n, k) => (
-                  <span key={k} className={`shrink-0 rounded-full border px-6 py-2.5 font-bold sm:text-lg ${k % 3 === 0 ? "border-lime bg-lime text-ink" : "border-background/20 bg-background/5"}`}>{n}</span>
+                  <span key={k} className={`shrink-0 rounded-full border px-6 py-2.5 font-bold sm:text-lg ${k % 3 === 0 ? "border-lime bg-lime text-ink" : "border-foreground/20 bg-foreground/5"}`}>{n}</span>
                 ))}
               </div>
             </div>
@@ -269,10 +279,10 @@ function Index() {
         <H2 eyebrow="Is this you?" sub="Screenshots from real strategy calls with brand owners like you. Here's why they hire me.">Why This Is For You?</H2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, k) => (
-            <div key={k} className="group overflow-hidden rounded-3xl border border-border bg-background shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div key={k} className="group overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div className="overflow-hidden"><img src={img(`meet${k}`, 800, 450)} alt={`Meeting screenshot ${k + 1}`} className="aspect-video w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" /></div>
               <div className="p-6 text-center sm:text-left">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue font-bold text-background">{String(k + 1).padStart(2, "0")}</span>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary font-bold text-primary-foreground">{String(k + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 font-display text-xl font-bold">{r.t}</h3>
                 <p className="mt-1.5 text-muted-foreground">{r.d}</p>
               </div>
@@ -285,14 +295,14 @@ function Index() {
       <section id="offer" className="scroll-mt-4 bg-soft py-20 sm:mt-28 sm:py-28 mt-20">
         <div className="mx-auto max-w-6xl px-4">
           <H2 eyebrow="The offer">Performance Marketing Funnel</H2>
-          <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] bg-background shadow-2xl lg:grid-cols-[1fr_1.2fr]">
-            <div className="relative flex flex-col items-center justify-center overflow-hidden bg-linear-to-br from-ink via-ink to-blue p-8 text-center text-background sm:p-12">
+          <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-border bg-card shadow-2xl lg:grid-cols-[1fr_1.2fr]">
+            <div className="relative flex flex-col items-center justify-center overflow-hidden bg-linear-to-br from-ink via-ink to-primary/60 p-8 text-center text-foreground sm:p-12">
               <div className="pointer-events-none absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-primary/40 blur-3xl" />
               <span className="relative rounded-full bg-lime px-3 py-1 text-xs font-bold uppercase text-ink">Done-For-You</span>
               <p className="relative mt-5 text-sm opacity-70 line-through">₹99,999</p>
               <p className="relative font-display text-6xl font-extrabold">₹49,999</p>
               <p className="relative mt-2 text-sm opacity-80">One-time setup & management fee</p>
-              <div className="relative mt-6 rounded-2xl border border-background/15 bg-background/5 p-4 text-sm">🛡️ <b>100% Money Back Guarantee</b><br /><span className="opacity-80">No sales? Full refund.*</span></div>
+              <div className="relative mt-6 rounded-2xl border border-foreground/15 bg-foreground/5 p-4 text-sm">🛡️ <b>100% Money Back Guarantee</b><br /><span className="opacity-80">No sales? Full refund.*</span></div>
             </div>
             <div className="p-6 sm:p-10">
               <p className="mb-4 font-bold">Everything you get:</p>
@@ -319,7 +329,7 @@ function Index() {
         </div>
         {shown < testimonials.length && (
           <div className="text-center">
-            <button onClick={() => setShown((s) => s + 4)} className="mt-4 w-full rounded-2xl border-2 border-ink px-10 py-3 font-bold transition hover:bg-ink hover:text-background sm:w-auto">Load More</button>
+            <button onClick={() => setShown((s) => s + 4)} className="mt-4 w-full rounded-2xl border-2 border-foreground/30 px-10 py-3 font-bold transition hover:border-lime hover:text-lime sm:w-auto">Load More</button>
           </div>
         )}
       </section>
@@ -328,7 +338,7 @@ function Index() {
         <H2 eyebrow="Questions">FAQs</H2>
         <div className="space-y-3">
           {faqs.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-border bg-background px-5 py-4 shadow-sm open:border-blue open:shadow-md">
+            <details key={f.q} className="group rounded-2xl border border-border bg-card px-5 py-4 shadow-sm open:border-blue open:shadow-md">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
                 {f.q}<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue/10 text-xl text-blue transition group-open:rotate-45">+</span>
               </summary>

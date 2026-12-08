@@ -187,3 +187,20 @@ body { font-family: "Inter", system-ui, sans-serif; }
 @utility animate-shine { animation: cta-shine 3s ease-in-out infinite; }
 @utility animate-fade-up { animation: fade-up 0.7s ease-out both; }
 @utility animate-nudge { animation: nudge 1.2s ease-in-out infinite; }
+
+/* Dark brand theme: black base, #C2255C CTAs, #C7EA46 highlights */
+:root {
+  --background: oklch(0.14 0.005 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.185 0.006 0);
+  --card-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.22 0.006 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.22 0.006 0);
+  --muted-foreground: oklch(0.72 0.01 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --blue: oklch(0.72 0.15 0);
+  --ink: oklch(0.09 0.004 0);
+  --soft: oklch(0.17 0.006 0);
+}
