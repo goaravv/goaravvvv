@@ -168,3 +168,22 @@
 @utility animate-marquee { animation: marquee 30s linear infinite; }
 @utility animate-marquee-fast { animation: marquee 18s linear infinite; }
 body { font-family: "Inter", system-ui, sans-serif; }
+
+:root {
+  --blue: oklch(0.55 0.2 262);
+  --ink: oklch(0.18 0.03 265);
+  --soft: oklch(0.975 0.008 260);
+}
+@theme inline {
+  --color-blue: var(--blue);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+}
+@keyframes cta-pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 55%, transparent); } 50% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes cta-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%,100% { transform: translateX(320%) skewX(-20deg); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@utility animate-cta { animation: cta-pulse 2s ease-in-out infinite; }
+@utility animate-shine { animation: cta-shine 3s ease-in-out infinite; }
+@utility animate-fade-up { animation: fade-up 0.7s ease-out both; }
+@utility animate-nudge { animation: nudge 1.2s ease-in-out infinite; }
