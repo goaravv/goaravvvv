@@ -31,3 +31,5 @@ use the editor.
 
 - Landing page sticky bottom bar shows only after the hero CTA scrolls above the viewport (scroll listener, not IntersectionObserver, which misses jumps). Why: hero must stay unobstructed on mobile.
 - Desktop hero video width is capped using the viewport height while keeping its 16:9 ratio; desktop-only spacing keeps booking and rating above the fold without changing the mobile layout.
+- Service and webinar routes render a shared landing-page component with explicit webinar content; this keeps the duplicate layouts consistent while separating their metadata.
+- Webinar schedule, price and registration destination use one browser-safe configuration object so the hero, FAQs and sticky footer cannot drift; leave checkout unavailable until a real registration URL is supplied.

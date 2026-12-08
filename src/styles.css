@@ -204,6 +204,23 @@ body { font-family: "Inter", system-ui, sans-serif; }
   .hero-content .hero-booking { margin-top: 16px; }
   .hero-booking + div { margin-top: 8px; }
   .hero-content > p:last-child { margin-top: 4px; }
+  .webinar-hero.hero-content .hero-video {
+    max-width: min(560px, calc((100svh - 520px) * 16 / 9));
+  }
+  .webinar-hero > p:first-of-type { max-width: 650px; font-size: 16px; }
+  .webinar-hero .webinar-schedule { margin-top: 12px; }
+}
+
+@media (max-width: 767px) {
+  .webinar-hero.hero-content { padding-top: 16px; padding-bottom: 24px; }
+  .webinar-hero h1 { font-size: 30px; letter-spacing: 0; }
+  .webinar-hero .hero-video { margin-top: 14px; }
+  .webinar-hero .hero-booking { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cta, .animate-shine, .animate-nudge, .animate-fade-up,
+  .animate-marquee, .animate-marquee-fast { animation: none; }
 }
 
 /* Dark theme: near-black base, gold CTAs, gold-pale highlights */
