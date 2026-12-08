@@ -7,3 +7,6 @@
 - [x] Redesign the webinar sticky footer and desktop presentation.
 - [x] Tighten mobile section spacing and improve both offer layouts.
 - [x] Verify updated layouts and controls on desktop and mobile.
+- [x] Add an animated gold layer to the webinar offer section.
+- [x] Make the case study band translucent gold (30%) over translucent black so it matches the dark theme.
+- [x] Remove the stats row from the case studies section.

@@ -282,13 +282,10 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         </div>
       </section>
 
-      <section aria-label="Case studies" className="case-study-band section-space py-10 sm:py-16">
+      <section aria-label="Case studies" className="case-study-band section-space border-y border-gold/25 py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4">
           <H2 eyebrow="The system in action" sub={isWebinar ? "Explore the brand growth stories behind the frameworks taught in this webinar." : "The brands. The growth. The funnel behind the results."}>My <span className="text-gold">Case Studies</span></H2>
           <CaseSlider />
-          <div className="mt-8 grid grid-cols-3 gap-3 py-3 text-center sm:mt-10">
-            {stats.slice(0, 3).map(s => <div key={s.l} className="px-2"><p className="font-display text-2xl font-extrabold text-gold sm:text-4xl">{s.n}</p><p className="mt-1 text-[11px] text-muted-foreground sm:text-sm">{s.l}</p></div>)}
-          </div>
           <div className="mt-10 text-center"><Cta /></div>
         </div>
       </section>
@@ -328,11 +325,11 @@ export function LandingPage({ isWebinar = false }: { isWebinar?: boolean }) {
         <div className="mt-7 text-center sm:mt-10"><Cta /></div>
       </section>
 
-      {isWebinar ? <section id="enroll" className="section-space scroll-mt-6 bg-soft py-10 sm:py-16">
+      {isWebinar ? <section id="enroll" className="gold-offer section-space scroll-mt-6 py-10 sm:py-16">
         <div className="mx-auto max-w-5xl px-4">
           <H2 eyebrow="Inside the webinar" sub="One focused session. A clearer plan for your brand.">Your D2C Growth <span className="text-gold">Playbook</span></H2>
           <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_280px] lg:grid-cols-[minmax(0,1fr)_320px]"><ul className="grid gap-x-8 gap-y-4 lg:grid-cols-2">{webinarLessons.map((lesson, i) => <li key={lesson} className="flex gap-3 border-b border-border pb-4"><span className="font-mono text-gold">{String(i+1).padStart(2,"0")}</span><span className="font-medium">{lesson}</span></li>)}</ul>
-          <div className="rounded-lg bg-ink p-6 text-center md:sticky md:top-6"><p className="text-sm text-muted-foreground">Live training + interactive Q&A</p><p className="mt-2 font-display text-5xl font-extrabold text-gold">₹{webinar.price}</p>
+          <div className="gold-frame rounded-lg p-6 text-center md:sticky md:top-6"><p className="text-sm text-muted-foreground">Live training + interactive Q&A</p><p className="gold-shimmer mt-2 font-display text-5xl font-extrabold">₹{webinar.price}</p>
             <p className="mt-3 text-sm text-gold-pale">Your practical D2C growth playbook</p><div className="mt-5">{webinar.registrationUrl ? <Button asChild size="lg"><a href={webinar.registrationUrl}>Enroll Now <ArrowRight /></a></Button> : <Button size="lg" disabled>Registration opens soon</Button>}</div>
           </div></div>
         </div>
