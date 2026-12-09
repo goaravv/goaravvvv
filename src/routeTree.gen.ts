@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MyAdsSystemRouteImport } from './routes/my-ads-system'
 import { Route as WebinarRouteImport } from './routes/webinar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyAdsSystemRoute = MyAdsSystemRouteImport.update({
+  id: '/my-ads-system',
+  path: '/my-ads-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WebinarRoute = WebinarRouteImport.update({
@@ -25,27 +31,31 @@ const WebinarRoute = WebinarRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/my-ads-system': typeof MyAdsSystemRoute
   '/webinar': typeof WebinarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/my-ads-system': typeof MyAdsSystemRoute
   '/webinar': typeof WebinarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/my-ads-system': typeof MyAdsSystemRoute
   '/webinar': typeof WebinarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/webinar'
+  fullPaths: '/' | '/my-ads-system' | '/webinar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/webinar'
-  id: '__root__' | '/' | '/webinar'
+  to: '/' | '/my-ads-system' | '/webinar'
+  id: '__root__' | '/' | '/my-ads-system' | '/webinar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MyAdsSystemRoute: typeof MyAdsSystemRoute
   WebinarRoute: typeof WebinarRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-ads-system': {
+      id: '/my-ads-system'
+      path: '/my-ads-system'
+      fullPath: '/my-ads-system'
+      preLoaderRoute: typeof MyAdsSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/webinar': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MyAdsSystemRoute: MyAdsSystemRoute,
   WebinarRoute: WebinarRoute,
 }
 export const routeTree = rootRouteImport
