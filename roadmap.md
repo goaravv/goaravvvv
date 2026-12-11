@@ -10,7 +10,8 @@
 - [x] Add an animated gold layer to the webinar offer section.
 - [x] Make the case study band translucent gold (30%) over translucent black so it matches the dark theme.
 - [x] Remove the stats row from the case studies section.
-- [ ] Create a new scalewithgaurav.com homepage and move the existing funnel to `/my-ads-system`.
-- [ ] Use the newly supplied event images in the new homepage proof sections.
+- [x] Create a new scalewithgaurav.com homepage and move the existing funnel to `/my-ads-system`.
+- [x] Use the newly supplied event images in the new homepage proof sections.
 - [ ] Publish the completed homepage to the existing live site.
-- [ ] Verify desktop/mobile layouts, routes, metadata, and tests; commit the finished changes.
+- [x] Verify desktop/mobile layouts, routes, metadata, and tests; commit the finished changes.
+- [ ] Add approved client testimonials when exact quotes or screenshots are supplied.
